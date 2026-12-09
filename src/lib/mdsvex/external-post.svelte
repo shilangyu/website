@@ -10,13 +10,13 @@
 {#if isShowing}
   <iframe title="External blog post" src={url}></iframe>
 {:else}
-  The blog post has been posted here: <a href={url} target="_blank" rel="noopener noreferrer"
-    >{url}</a
-  >
+  The blog post has been posted here: <a href={url} target="_blank" rel="noopener noreferrer">
+    {url}
+  </a>
   <br />
-  <button onclick={() => (isShowing = true)}
-    >You can inline the blog post here (please don't)</button
-  >
+  <button onclick={() => (isShowing = true)}>
+    You can inline the blog post here (please don't)
+  </button>
 {/if}
 
 <style>

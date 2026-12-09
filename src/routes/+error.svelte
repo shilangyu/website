@@ -11,8 +11,10 @@
 
     <a
       href="https://github.com/shilangyu/website/issues/new?labels=deadlink&title=Link+led+to+no+page:+{page
-        .url.pathname}&body=I+was+led+to+this+page+by+a+link+on+...">Open a github issue</a
+        .url.pathname}&body=I+was+led+to+this+page+by+a+link+on+..."
     >
+      Open a github issue
+    </a>
   </p>
 </div>
 

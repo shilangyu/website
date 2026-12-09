@@ -11,8 +11,10 @@
 
 <p>
   The slides for other, unrecorded talks can be found here: <a
-    href="https://github.com/shilangyu/presentations">https://github.com/shilangyu/presentations</a
-  >.
+    href="https://github.com/shilangyu/presentations"
+  >
+    https://github.com/shilangyu/presentations
+  </a>.
 </p>
 
 <div class="root">
