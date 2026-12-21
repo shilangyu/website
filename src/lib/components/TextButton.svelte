@@ -26,9 +26,7 @@
 {#if 'href' in rest}
   <a
     href={rest.href}
-    class="container"
-    class:padded={!icon}
-    class:selected
+    class={['container', { padded: !icon, selected }]}
     aria-label={ariaLabel}
     rel={rest.external ? 'external' : undefined}
     target={rest.external ? '_blank' : undefined}
@@ -37,9 +35,7 @@
   </a>
 {:else}
   <button
-    class="container"
-    class:padded={!icon}
-    class:selected
+    class={['container', { padded: !icon, selected }]}
     onclick={rest.onClick}
     aria-label={ariaLabel}
   >

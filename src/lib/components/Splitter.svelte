@@ -65,23 +65,27 @@
 <svelte:window onmouseup={stopDrag} onmousemove={drag} />
 
 <div
-  class="root"
+  class={[
+    'root',
+    {
+      'direction-row': direction === 'row',
+      'direction-column': direction === 'column',
+      'baseline-slot-a': baselineSlot === 'a',
+      'baseline-slot-b': baselineSlot === 'b',
+      'hide-on-small-screen': hideOnSmallScreen,
+    },
+  ]}
   style:--extent="{extent}px"
-  class:direction-row={direction === 'row'}
-  class:direction-column={direction === 'column'}
-  class:baseline-slot-a={baselineSlot === 'a'}
-  class:baseline-slot-b={baselineSlot === 'b'}
-  class:hide-on-small-screen={hideOnSmallScreen}
 >
-  <div class="pane-a" class:hide={hide === 'a'}>
+  <div class={['pane-a', { hide: hide === 'a' }]}>
     {@render a()}
   </div>
-  <div class="divider" class:hide={hide !== undefined}>
+  <div class={['divider', { hide: hide !== undefined }]}>
     <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
     <div class="divider-area" onmousedown={startDrag} role="separator"></div>
-    <div class="divider-indicator" class:dragging={initial !== undefined}></div>
+    <div class={['divider-indicator', { dragging: initial !== undefined }]}></div>
   </div>
-  <div class="pane-b" class:hide={hide === 'b'}>
+  <div class={['pane-b', { hide: hide === 'b' }]}>
     {@render b()}
   </div>
 </div>

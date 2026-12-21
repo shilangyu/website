@@ -8,7 +8,7 @@
   let { title, selected, onClick }: Props = $props();
 </script>
 
-<button class:selected onclick={onClick}>
+<button class={{ selected }} onclick={onClick}>
   {title}
 </button>
 

@@ -41,9 +41,8 @@
 </script>
 
 <div
-  class="file-entry"
+  class={['file-entry', { highlight: isSamePath(page.url.pathname, href) }]}
   style="padding-left: calc({depth} * 0.75rem + {isDirectory ? 0 : expanderSize}px)"
-  class:highlight={isSamePath(page.url.pathname, href)}
 >
   {#if isDirectory}
     <Expander

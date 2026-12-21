@@ -16,7 +16,7 @@
       <img {src} {alt} />
     {/snippet}
     {#snippet dark()}
-      <img {src} {alt} class:invert={darkModeInvert} />
+      <img {src} {alt} class={{ invert: darkModeInvert }} />
     {/snippet}
   </ThemeResponsive>
   <!-- TODO: this does not render KaTeX -->

@@ -20,8 +20,7 @@
 
 <div class="root">
   <button
-    class="segment"
-    class:highlighted={showModal}
+    class={['segment', { highlighted: showModal }]}
     style:--gap={gap}
     onclick={() => (showModal = true)}
   >

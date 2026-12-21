@@ -15,7 +15,7 @@
 </script>
 
 <TextButton icon {onClick} ariaLabel={expanded ? 'Collapse' : 'Expand'}>
-  <div class="icon" class:expanded>
+  <div class={['icon', { expanded }]}>
     <ChevronRight strokeWidth={1} size={expanderSize} />
   </div>
 </TextButton>
