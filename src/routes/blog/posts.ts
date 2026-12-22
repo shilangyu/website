@@ -23,17 +23,23 @@ export type PostMetadata = z.infer<typeof postMetadataSchema>;
 export type Post = {
   name: string;
   meta: PostMetadata;
-  content: Component;
 };
 
-const postsLoad = import.meta.glob<typeof import('*.svx')>(`../../posts/*.svx`, { eager: true });
+const postsMetadata = import.meta.glob<unknown>(`../../posts/*.svx`, {
+  eager: true,
+  query: '?metadata',
+  import: 'metadata',
+});
+const postsContent = import.meta.glob<Component>(`../../posts/*.svx`, {
+  import: 'default',
+});
 
 // sorted from newest to oldest
-export const posts = Object.entries(postsLoad)
-  .map(([path, raw]) => ({
+export const posts = Object.entries(postsMetadata)
+  .map(([path, metadata]) => ({
     name: path.split('/').at(-1)!.replace('.svx', ''),
-    meta: postMetadataSchema.parse(raw.metadata),
-    content: raw.default,
+    meta: postMetadataSchema.parse(metadata),
+    loadContent: postsContent[path]!,
   }))
   .filter((post) => !post.meta.draft || import.meta.env.DEV)
   .sort((a, b) => b.meta.date.getTime() - a.meta.date.getTime());
