@@ -5,9 +5,10 @@
     src: string;
     alt: string;
     darkModeInvert?: boolean;
+    children?: import('svelte').Snippet;
   }
 
-  let { src, alt, darkModeInvert = false }: Props = $props();
+  let { src, alt, darkModeInvert = false, children: caption }: Props = $props();
 </script>
 
 <figure>
@@ -19,8 +20,13 @@
       <img {src} {alt} class={{ invert: darkModeInvert }} />
     {/snippet}
   </ThemeResponsive>
-  <!-- TODO: this does not render KaTeX -->
-  <figcaption aria-hidden="true">{alt}</figcaption>
+  <figcaption aria-hidden="true">
+    {#if caption}
+      {@render caption()}
+    {:else}
+      {alt}
+    {/if}
+  </figcaption>
 </figure>
 
 <style>
