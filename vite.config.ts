@@ -1,4 +1,5 @@
 import { anchors } from '@mdsvex/plugin-anchors';
+import { external_links } from '@mdsvex/plugin-external-links';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
@@ -20,6 +21,7 @@ export default defineConfig({
       plugins: [
         // makes headings with ids clickable, styled by .linkable-heading in global css
         anchors({ attrs: { class: 'linkable-heading' } }),
+        external_links({ target: '_blank' }),
       ],
       heading_ids: true,
       math: { renderer: 'katex' },
