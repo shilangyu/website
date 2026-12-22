@@ -24,7 +24,17 @@ export default defineConfig({
         external_links({ target: '_blank' }),
       ],
       heading_ids: true,
+      smart_punctuation: true,
+      links: {
+        base: { import: 'resolve', from: '$app/paths' },
+      },
       math: { renderer: 'katex' },
+      highlight: (code, { lang, inline }) => {
+        // TODO: highlighting for inline code spans
+        if (inline) return null;
+
+        return highlighter.codeToHtml(code, { lang: lang || 'text', themes: { dark, light } });
+      },
     }),
     sveltekit({
       preprocess: [vitePreprocess()],
