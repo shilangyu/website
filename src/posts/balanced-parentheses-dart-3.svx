@@ -14,12 +14,12 @@ repository: https://github.com/shilangyu/balanced-parentheses-dart-3
 ---
 
 <details>
-<summary>Prerequisite knowledge</summary>
+  <summary>Prerequisite knowledge</summary>
 
-1. Dart is a programming language. Dart 3 is the third major release of Dart.
-2. Dart 3 introduces records, which are basically tuples with optional labels.
-3. Dart is a C-like language. `final` declares a variable with an inferred type.
-4. Last section needs a bit of knowledge about propositional calculus and formal languages. Introducing those is beyond the scope of this article.
+  1. Dart is a programming language. Dart 3 is the third major release of Dart.
+  2. Dart 3 introduces records, which are basically tuples with optional labels.
+  3. Dart is a C-like language. `final` declares a variable with an inferred type.
+  4. Last section needs a bit of knowledge about propositional calculus and formal languages. Introducing those is beyond the scope of this article.
 
 </details>
 

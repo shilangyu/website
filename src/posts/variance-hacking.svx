@@ -10,11 +10,11 @@ repository: https://github.com/shilangyu/dart-variance-hack
 ---
 
 <details>
-<summary>Prerequisite knowledge</summary>
+  <summary>Prerequisite knowledge</summary>
 
-1. `T <: U` denotes that `T` is a subtype of `U`. Similarly `T :> U` means that `T` is a supertype of `U`.
-2. Variance defines how should subtyping behave in presence of type parameters.
-3. A top type is a type that is a supertype of all other types. A bottom type is a type that is the subtype of all other types.
+  1. `T <: U` denotes that `T` is a subtype of `U`. Similarly `T :> U` means that `T` is a supertype of `U`.
+  2. Variance defines how should subtyping behave in presence of type parameters.
+  3. A top type is a type that is a supertype of all other types. A bottom type is a type that is the subtype of all other types.
 
 </details>
 
