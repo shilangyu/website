@@ -6,7 +6,7 @@ lastUpdated: 2024-04-21
 
 I would put Dart the same bucket as Java. It is an OOP language that tries hard to incorporate more functional features because it turns out functional languages have solved many problems that are needlessly complicated in OOP! It now has records, pattern matching, ADTs, and constructors can be treated as functions.
 
-Dart started as an alternative to JavaScript so it had a dynamic nature. I am quite impressed that nowadays (after more than a few breaking changes) Dart can brag about having _sound_ null safety. _Sound_ meaning if the type says a variable cannot be `null`, it cannot be `null` (unlike in other languages, looking at you C# and Kotlin).
+Dart started as an alternative to JavaScript so it had a dynamic nature. I am quite impressed that nowadays (after more than a few breaking changes) Dart can brag about having _sound_ null safety. _Sound_ meaning if the type says a variable cannot be `#!dart null`, it cannot be `#!dart null` (unlike in other languages, looking at you C# and Kotlin).
 
 I cannot see it ever outgrowing its habitat: Flutter. The language and the compiler has been designed around it being a language for Flutter. This is quite visible, given the great integration and tooling support. But I don't see Flutter dying any time soon: I honestly believe it is currently the best tool for building cross platform applications. So as long as Flutter is relevant, Dart will be relevant as well.
 
@@ -36,7 +36,7 @@ instance.field = '123';
 
 ### Mixins
 
-`mixin`s feel incomplete. There is no composition allowed between them, ruining the whole purpose. This means the following is not allowed:
+`#!dart mixin`s feel incomplete. There is no composition allowed between them, ruining the whole purpose. This means the following is not allowed:
 
 ```dart
 mixin DatabaseMixin {
@@ -78,7 +78,7 @@ class SuperUserRepository with UserMixin {
 }
 ```
 
-There is this `mixin ... on ...` clause which would _almost_ do what I want, except `on` can only list a single other type.
+There is this `#!dart mixin ... on ...` clause which would _almost_ do what I want, except `#!dart on` can only list a single other type.
 
 ### Code generation
 
