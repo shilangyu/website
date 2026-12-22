@@ -18,14 +18,14 @@ repository: https://github.com/shilangyu/balanced-parentheses-dart-3
 
   1. Dart is a programming language. Dart 3 is the third major release of Dart.
   2. Dart 3 introduces records, which are basically tuples with optional labels.
-  3. Dart is a C-like language. `final` declares a variable with an inferred type.
+  3. Dart is a C-like language. `#!dart final` declares a variable with an inferred type.
   4. Last section needs a bit of knowledge about propositional calculus and formal languages. Introducing those is beyond the scope of this article.
 
 </details>
 
 ## Parentheses in Dart
 
-Dart 3 introduces records into the language. `()` is an *empty record*. Using it can result in fun syntax:
+Dart 3 introduces records into the language. `#!dart ()` is an *empty record*. Using it can result in fun syntax:
 
 ```dart
 final a = (); // empty record
@@ -33,7 +33,7 @@ final b = ((),); // record holding a single empty record
 final c = ((), ()); // record holding two empty records
 ```
 
-Notice how example `b` has a trailing comma. Single-element records require this comma to differentiate this record from a different expression, to be introduced in a moment.
+Notice how example `#!dart b` has a trailing comma. Single-element records require this comma to differentiate this record from a different expression, to be introduced in a moment.
 
 Parentheses have a few more uses in Dart, but we will focus on only two more.
 
@@ -51,7 +51,7 @@ final a = (()); // a no-op grouping of an empty record, equivalent to just `()`
 final b = ((())); // same as above
 ```
 
-So `((),)` is a record holding a single empty record but `(())` is just `()` so an empty record.
+So `#!dart ((),)` is a record holding a single empty record but `#!dart (())` is just `#!dart ()` so an empty record.
 
 Finally one more usage for parentheses is *function call expressions*. Functions are first-class objects in Dart, so you call functions stored in variables:
 
@@ -80,7 +80,7 @@ This introduces all parenthesis usages we need to solve the problem at hand (pro
 
 Now we move onto three more Dart features that will be needed: callable objects, extensions, and optional parameters.
 
-Similarly to how you can overload the `+` operator for your types, Dart allows you to *overload the call invocation*. This is done by implementing a method called `call`. This results in instances acting like functions:
+Similarly to how you can overload the `#!dart +` operator for your types, Dart allows you to *overload the call invocation*. This is done by implementing a method called `#!dart call`. This results in instances acting like functions:
 
 ```dart
 class StringLength {
@@ -147,25 +147,25 @@ final a = (())()(())()(()())()(((()()))())(((())));
 
 Perfectly valid Dart program using *all introduced concepts*. Let's break it down:
 
-1. We overload the call invocation for empty records. This makes `final a = ()();` valid, first create an empty record then call it.
-2. We accept an optional parameter whose type is an empty record. This makes `final a = ()(());` valid, first create an empty record then call it with an empty record.
-3. We return an empty record. This makes `final a = ()()();` valid, the first `()` pair is an empty record, all following pairs are call expressions.
-4. We sprinkle some grouping expressions. `final a = ((())())();` is equivalent to `final a = ()()();`.
+1. We overload the call invocation for empty records. This makes `#!dart final a = ()();` valid, first create an empty record then call it.
+2. We accept an optional parameter whose type is an empty record. This makes `#!dart final a = ()(());` valid, first create an empty record then call it with an empty record.
+3. We return an empty record. This makes `#!dart final a = ()()();` valid, the first `#!dart ()` pair is an empty record, all following pairs are call expressions.
+4. We sprinkle some grouping expressions. `#!dart final a = ((())())();` is equivalent to `#!dart final a = ()()();`.
 
 So while these are all just parenthesis, they represent three distinct functionalities.
 
 ## Problem of balanced parentheses
 
-We can finally use the introduced tools to solve a real problem: balanced parentheses. Given a string containing only `(` and `)` characters does it have the following property: every close parenthesis appears after a corresponding open parenthesis and conversely. A few examples:
+We can finally use the introduced tools to solve a real problem: balanced parentheses. Given a string containing only `#!dart (` and `#!dart )` characters does it have the following property: every close parenthesis appears after a corresponding open parenthesis and conversely. A few examples:
 
-- `()()` - balanced
-- `(())` - balanced
-- `(()(()))` - balanced
-- `())` - imbalanced, dangling close parenthesis
-- `(` - imbalanced, open parenthesis is never closed
-- `(()())(()` - imbalanced, open parenthesis is never closed
+- `#!dart ()()` - balanced
+- `#!dart (())` - balanced
+- `#!dart (()(()))` - balanced
+- `#!dart ())` - imbalanced, dangling close parenthesis
+- `#!dart (` - imbalanced, open parenthesis is never closed
+- `#!dart (()())(()` - imbalanced, open parenthesis is never closed
 
-Notice how balanced parentheses look like valid Dart paren expressions, and imbalanced parentheses look like invalid Dart paren expressions (I am using 'Dart paren expression' to refer to the expression using only parentheses with the `call` extension overload on the empty record). Here, let's assume an empty string is not balanced, since it obviously wont be a valid expression. There seems to be an equivalence here, but before we prove this let's code up a function which will use this (_for now_) conjecture:
+Notice how balanced parentheses look like valid Dart paren expressions, and imbalanced parentheses look like invalid Dart paren expressions (I am using 'Dart paren expression' to refer to the expression using only parentheses with the `#!dart call` extension overload on the empty record). Here, let's assume an empty string is not balanced, since it obviously wont be a valid expression. There seems to be an equivalence here, but before we prove this let's code up a function which will use this (_for now_) conjecture:
 
 ```dart
 import 'dart:io';
@@ -199,7 +199,7 @@ void main() {
 }
 ```
 
-We build source code for a program that will use these parentheses as an expression. We also define the `call` overload on `()`. We write this code to some file on OS' temp folder and run `dart analyze` on it. If analyzer reports no errors (exit code is zero), then the parentheses are balanced. Voilà.
+We build source code for a program that will use these parentheses as an expression. We also define the `#!dart call` overload on `#!dart ()`. We write this code to some file on OS' temp folder and run `#!sh dart analyze` on it. If analyzer reports no errors (exit code is zero), then the parentheses are balanced. Voilà.
 
 ## Bringing in a bit of rigor
 

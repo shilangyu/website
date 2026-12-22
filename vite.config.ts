@@ -7,7 +7,7 @@ import { mdsvex } from 'mdsvex';
 import { createHighlighter, type BundledLanguage } from 'shiki';
 import { defineConfig } from 'vite';
 
-const langs: BundledLanguage[] = ['dart'];
+const langs: BundledLanguage[] = ['dart', 'sh'];
 const [light, dark] = ['catppuccin-latte', 'dracula-soft'];
 const highlighter = await createHighlighter({ themes: [light, dark], langs });
 
