@@ -25,7 +25,7 @@ repository: https://github.com/shilangyu/balanced-parentheses-dart-3
 
 ## Parentheses in Dart
 
-Dart 3 introduces records into the language. `()` is an **empty record**. Using it can result in fun syntax:
+Dart 3 introduces records into the language. `()` is an *empty record*. Using it can result in fun syntax:
 
 ```dart
 final a = (); // empty record
@@ -37,7 +37,7 @@ Notice how example `b` has a trailing comma. Single-element records require this
 
 Parentheses have a few more uses in Dart, but we will focus on only two more.
 
-First of all, they are used to **group expressions** to indicate precedence:
+First of all, they are used to *group expressions* to indicate precedence:
 
 ```dart
 final a = (1 + 2) * (3 - 4); // first add, then subtract, then multiply
@@ -53,7 +53,7 @@ final b = ((())); // same as above
 
 So `((),)` is a record holding a single empty record but `(())` is just `()` so an empty record.
 
-Finally one more usage for parentheses is **function call expressions**. Functions are first-class objects in Dart, so you call functions stored in variables:
+Finally one more usage for parentheses is *function call expressions*. Functions are first-class objects in Dart, so you call functions stored in variables:
 
 ```dart
 final a = func(); // calls `func`
@@ -80,7 +80,7 @@ This introduces all parenthesis usages we need to solve the problem at hand (pro
 
 Now we move onto three more Dart features that will be needed: callable objects, extensions, and optional parameters.
 
-Similarly to how you can overload the `+` operator for your types, Dart allows you to **overload the call invocation**. This is done by implementing a method called `call`. This results in instances acting like functions:
+Similarly to how you can overload the `+` operator for your types, Dart allows you to *overload the call invocation*. This is done by implementing a method called `call`. This results in instances acting like functions:
 
 ```dart
 class StringLength {
@@ -96,7 +96,7 @@ class StringLength {
 final a = StringLength(3)('asd'); // constructs an instance of `StringLength` and calls this instance like a function
 ```
 
-**Extensions** allow you to add new methods to existing types, most useful for types defined outside of your library:
+*Extensions* allow you to add new methods to existing types, most useful for types defined outside of your library:
 
 ```dart
 extension on int {
@@ -116,7 +116,7 @@ extension on int {
 final a = 123(); // calls `123` as if it were a function
 ```
 
-The final piece needed to complete the puzzle are **optional parameters**. These are parameters that can be provided, but don't have to.
+The final piece needed to complete the puzzle are *optional parameters*. These are parameters that can be provided, but don't have to.
 
 ```dart
 extension on int {
@@ -145,7 +145,7 @@ extension on () {
 final a = (())()(())()(()())()(((()()))())(((())));
 ```
 
-Perfectly valid Dart program using **all introduced concepts**. Let's break it down:
+Perfectly valid Dart program using *all introduced concepts*. Let's break it down:
 
 1. We overload the call invocation for empty records. This makes `final a = ()();` valid, first create an empty record then call it.
 2. We accept an optional parameter whose type is an empty record. This makes `final a = ()(());` valid, first create an empty record then call it with an empty record.

@@ -18,7 +18,7 @@ repository: https://github.com/shilangyu/dart-variance-hack
 
 </details>
 
-The Dart programming language does **not** allow programmers to decide on the variance of type parameters. All generics are covariant leading to well-known issues when combined with subtyping:
+The Dart programming language does *not* allow programmers to decide on the variance of type parameters. All generics are covariant leading to well-known issues when combined with subtyping:
 
 ```dart
 List<int> list = [1, 2, 3];

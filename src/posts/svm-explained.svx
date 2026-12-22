@@ -15,7 +15,7 @@ repository: https://github.com/shilangyu/SVM-from-scratch
 
 > Disclaimer: this does not aim to fully cover the possibilities of SVM models. It merely describes the basic concepts related to them. Some details are skipped on purpose with the intention of keeping it short.
 
-> You can find a from scratch implementation of an SVM in Julia here: https://github.com/shilangyu/SVM-from-scratch
+> You can find a from scratch implementation of an SVM in Julia here: <https://github.com/shilangyu/SVM-from-scratch>
 
 Invented by Vladimir Vapnik. SVM is a binary linear classifier for supervised learning (though, can be used for regression as well). Input data are points in Euclidean space.
 
@@ -183,7 +183,7 @@ In the case of _one-versus-all_ the prediction function has to be reformulated u
 
 ## References
 
-1. All images taken from the well-written Wikipedia article on SVMs [https://en.wikipedia.org/wiki/Support_vector_machine](https://en.wikipedia.org/wiki/Support_vector_machine)
-2. **V. Vapnik**, _Statistical Learning Theory_ (1998)
-3. **O. Chapelle**, _Training a Support Vector Machine in the Primal_ (2007)
-4. **J. Platt**, _Sequential Minimal Optimization: A Fast Algorithm for Training Support Vector Machines_ (1998)
+1. All images taken from the well-written Wikipedia article on SVMs <https://en.wikipedia.org/wiki/Support_vector_machine>
+2. *V. Vapnik*, _Statistical Learning Theory_ (1998)
+3. *O. Chapelle*, _Training a Support Vector Machine in the Primal_ (2007)
+4. *J. Platt*, _Sequential Minimal Optimization: A Fast Algorithm for Training Support Vector Machines_ (1998)
