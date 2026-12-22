@@ -23,6 +23,7 @@
     "hast-util-from-string": "^3.0.1",
     "hast-util-select": "^6.0.4",
     "hast-util-to-string": "^3.0.1",
+    "katex": "^0.19.1",
     "mdsvex": "^1.0.0",
     "prettier": "^3.9.5",
     "prettier-plugin-svelte": "^4.1.1",
