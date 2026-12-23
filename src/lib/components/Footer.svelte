@@ -17,10 +17,9 @@
       <GitBranch size="1em" /> main
     </span>
   </TextButton>
-  <!-- TODO: make less static? -->
-  <span>
-    <RefreshCw size="1em" />
-  </span>
+  <TextButton onClick={() => location.reload()} ariaLabel="Refresh page">
+    <span class="item"><RefreshCw size="1em" /></span>
+  </TextButton>
   <TextButton onClick={onProblemsClick}>
     <span class="item">
       <Info size="1em" /> 0
