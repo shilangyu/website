@@ -64,12 +64,13 @@ body {
   font-size: 12px;
 }
 
-@media only screen and (min-width: 480px) {
+/* Shared layout breakpoints: 30rem for larger phones, 48rem for the desktop shell. */
+@media only screen and (min-width: 30rem) {
   body {
     font-size: 14px;
   }
 }
-@media only screen and (min-width: 768px) {
+@media only screen and (min-width: 48rem) {
   body {
     font-size: 16px;
   }

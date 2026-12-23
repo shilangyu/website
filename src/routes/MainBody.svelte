@@ -55,18 +55,21 @@
 
 <style>
   .main-pane {
+    --page-padding-inline: clamp(1rem, 3vw, 2rem);
+    --page-padding-top: clamp(0.75rem, 2vw, 2rem);
+
     display: flex;
     flex-direction: column;
     height: 100%;
   }
 
   .breadcrumbs {
-    padding: 1rem 2rem;
+    padding: var(--page-padding-top) var(--page-padding-inline) 0;
   }
 
   main {
     flex: 1;
-    padding: 0 2rem 2rem 2rem;
+    padding: 0 var(--page-padding-inline) var(--page-padding-inline);
     overflow-y: auto;
     box-sizing: border-box;
   }

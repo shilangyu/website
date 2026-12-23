@@ -45,5 +45,6 @@
     display: flex;
     align-items: center;
     gap: var(--gap);
+    min-width: 0;
   }
 </style>

@@ -60,8 +60,10 @@
 </div>
 
 {#each filteredPosts as post (post)}
-  <h3 class="title"><a href={routes.blog.post(post)}>{post.meta.title}</a></h3>
-  • {formatDate(post.meta.date)}
+  <div class="post-heading">
+    <h3 class="title"><a href={routes.blog.post(post)}>{post.meta.title}</a></h3>
+    <span class="date">• {formatDate(post.meta.date)}</span>
+  </div>
 
   <p>
     {post.meta.description}
@@ -84,18 +86,30 @@
 {/each}
 
 <style>
+  .post-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 0.4em;
+  }
+
   .title {
-    display: inline-block;
-    margin-bottom: 0px;
+    margin: 0;
+  }
+
+  .date {
+    white-space: nowrap;
   }
 
   .tags {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
   }
 
   .tags-filters {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
   }
 </style>

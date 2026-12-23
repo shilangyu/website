@@ -18,7 +18,7 @@
   let showModal = $state(false);
 </script>
 
-<div class="root">
+<div class={['root', { trailing: isTrailing }]}>
   <button
     class={['segment', { highlighted: showModal }]}
     style:--gap={gap}
@@ -44,6 +44,12 @@
 <style>
   .root {
     position: relative;
+    flex: none;
+    min-width: 0;
+  }
+
+  .trailing {
+    flex: 0 1 auto;
   }
   .segment {
     all: unset;
@@ -52,11 +58,16 @@
     display: flex;
     align-items: center;
     gap: var(--gap);
+    min-width: 0;
 
     &:hover,
     &.highlighted {
       color: var(--color-text-secondary);
     }
+  }
+
+  .segment span {
+    overflow-wrap: anywhere;
   }
 
   .backdrop {
@@ -71,8 +82,26 @@
   .dialog {
     border: var(--color-text-primary) solid 1px;
     background-color: var(--color-background);
-    position: absolute;
-    width: 300px;
+    position: fixed;
     z-index: 9999;
+    top: 3.5rem;
+    right: 1rem;
+    left: 1rem;
+    width: auto;
+    max-height: calc(100vh - 5rem);
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+  }
+
+  @media only screen and (min-width: 30rem) {
+    .dialog {
+      position: absolute;
+      top: auto;
+      right: auto;
+      left: auto;
+      width: 300px;
+      max-height: none;
+      overflow: visible;
+    }
   }
 </style>

@@ -98,9 +98,9 @@
 </script>
 
 <footer>
-  <TextButton href={external.repository()}>
+  <TextButton href={external.repository()} ariaLabel="Repository on branch main">
     <span class="item">
-      <GitBranch size="1em" /> main
+      <GitBranch size="1em" /> <span class="label">main</span>
     </span>
   </TextButton>
   <TextButton onClick={() => location.reload()} ariaLabel="Refresh page">
@@ -118,15 +118,15 @@
   </TextButton>
   <span class="spacer"></span>
   <ThemePicker />
-  <TextButton href={routes.blog.rss} external>
+  <TextButton href={routes.blog.rss} external ariaLabel="RSS feed">
     <span class="item">
-      <Rss size="1em" /> RSS
+      <Rss size="1em" /> <span class="label">RSS</span>
     </span>
   </TextButton>
   <span class="item">Ln {line}, Col {column}</span>
   <!-- TODO: make less static? -->
-  <span class="item">UTF-8</span>
-  <span class="item">LF</span>
+  <span class="item mobile-hide">UTF-8</span>
+  <span class="item mobile-hide">LF</span>
   <!-- TODO: should source code language? -->
 </footer>
 
@@ -134,18 +134,42 @@
   footer {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 2px 12px;
+    gap: 6px;
+    padding: 3px 8px;
     border-top: 1px solid var(--color-divider);
+    min-width: 0;
+    white-space: nowrap;
   }
 
   .item {
     display: flex;
     align-items: center;
     gap: 2px;
+    white-space: nowrap;
   }
 
   .spacer {
     flex: 1;
+    min-width: 8px;
+  }
+
+  .label,
+  .mobile-hide {
+    display: none;
+  }
+
+  @media only screen and (min-width: 48rem) {
+    footer {
+      gap: 8px;
+      padding: 2px 12px;
+    }
+
+    .label {
+      display: inline;
+    }
+
+    .mobile-hide {
+      display: flex;
+    }
   }
 </style>

@@ -157,7 +157,7 @@
     position: relative;
   }
 
-  @media only screen and (min-width: 480px) {
+  @media only screen and (min-width: 48rem) {
     .pane-a:not(.hide),
     .pane-b:not(.hide),
     .divider:not(.hide) {
