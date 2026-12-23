@@ -4,6 +4,7 @@
 
 <script lang="ts">
   import Explorer from '#lib/components/explorer/Explorer.svelte';
+  import ExplorerFallback from '#lib/components/explorer/ExplorerFallback.svelte';
   import Footer from '#lib/components/Footer.svelte';
   import PostOutline from '#lib/components/PostOutline.svelte';
   import Splitter from '#lib/components/Splitter.svelte';
@@ -79,7 +80,8 @@
       {#snippet a()}
         <aside class="sidebar">
           <nav class="explorer" aria-label="Explorer">
-            <Explorer />
+            <div class="js-only"><Explorer /></div>
+            <div class="no-js-only"><ExplorerFallback /></div>
           </nav>
 
           {#if headings.length > 0}
@@ -98,7 +100,12 @@
     </Splitter>
   </div>
 
-  <Footer onProblemsClick={() => (bottomDrawerOpen = !bottomDrawerOpen)} {mainElement} {problems} />
+  <Footer
+    onProblemsClick={() => (bottomDrawerOpen = !bottomDrawerOpen)}
+    url={data.url}
+    {mainElement}
+    {problems}
+  />
 </div>
 
 <style>

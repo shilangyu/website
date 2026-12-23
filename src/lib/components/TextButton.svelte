@@ -3,6 +3,7 @@
     | {
         href: string;
         external?: boolean;
+        reload?: boolean;
       }
     | {
         onClick: () => void;
@@ -30,6 +31,7 @@
     aria-label={ariaLabel}
     rel={rest.external ? 'external' : undefined}
     target={rest.external ? '_blank' : undefined}
+    data-sveltekit-reload={rest.reload ? '' : undefined}
   >
     {@render children()}
   </a>

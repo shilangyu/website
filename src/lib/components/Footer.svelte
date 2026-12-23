@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Problem } from '#lib/problems.svelte.ts';
   import { external, routes } from '#lib/routes.ts';
+  import { page } from '$app/state';
   import { CircleX, GitBranch, Info, RefreshCw, Rss, TriangleAlert } from '@lucide/svelte';
   import TextButton from './TextButton.svelte';
   import ThemePicker from './ThemePicker.svelte';
@@ -9,12 +10,21 @@
     onProblemsClick: () => void;
     mainElement?: HTMLElement;
     problems: Problem[];
+    url: string;
   }
 
-  let { onProblemsClick, mainElement, problems }: Props = $props();
+  let { onProblemsClick, mainElement, problems, url }: Props = $props();
 
   let line = $state(1);
   let column = $state(1);
+
+  const refreshHref = $derived.by(() => {
+    try {
+      return `${page.url.pathname}${page.url.search}`;
+    } catch {
+      return url;
+    }
+  });
 
   function getSelectionColumn(root: HTMLElement, selection: Selection) {
     const node = selection.focusNode;
@@ -103,21 +113,30 @@
       <GitBranch size="1em" /> <span class="label">main</span>
     </span>
   </TextButton>
-  <TextButton onClick={() => location.reload()} ariaLabel="Refresh page">
-    <span class="item"><RefreshCw size="1em" /></span>
-  </TextButton>
-  <TextButton onClick={onProblemsClick}>
-    <span class="item">
-      <Info size="1em" />
-      {problemCounts.info}
-      <TriangleAlert size="1em" />
-      {problemCounts.warning}
-      <CircleX size="1em" />
-      {problemCounts.error}
-    </span>
-  </TextButton>
+  <span class="js-only">
+    <TextButton onClick={() => location.reload()} ariaLabel="Refresh page">
+      <span class="item"><RefreshCw size="1em" /></span>
+    </TextButton>
+  </span>
+  <span class="no-js-only">
+    <TextButton href={refreshHref} reload ariaLabel="Refresh page">
+      <span class="item"><RefreshCw size="1em" /></span>
+    </TextButton>
+  </span>
+  <span class="js-only">
+    <TextButton onClick={onProblemsClick} ariaLabel="Toggle problems panel">
+      <span class="item">
+        <Info size="1em" />
+        {problemCounts.info}
+        <TriangleAlert size="1em" />
+        {problemCounts.warning}
+        <CircleX size="1em" />
+        {problemCounts.error}
+      </span>
+    </TextButton>
+  </span>
   <span class="spacer"></span>
-  <ThemePicker />
+  <span class="js-only"><ThemePicker /></span>
   <TextButton href={routes.blog.rss} external ariaLabel="RSS feed">
     <span class="item">
       <Rss size="1em" /> <span class="label">RSS</span>

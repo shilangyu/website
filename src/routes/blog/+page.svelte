@@ -51,12 +51,14 @@
   mathematics, and more rarely hobbies and tutorials.
 </p>
 
-<div class="tags-filters">
-  {#each selectedTags as tag (tag)}
-    <Chip onRemove={() => setSelectedTags(selectedTags.filter((t) => t !== tag))}>
-      #{tag}
-    </Chip>
-  {/each}
+<div class="js-only">
+  <div class="tags-filters">
+    {#each selectedTags as tag (tag)}
+      <Chip onRemove={() => setSelectedTags(selectedTags.filter((t) => t !== tag))}>
+        #{tag}
+      </Chip>
+    {/each}
+  </div>
 </div>
 
 {#each filteredPosts as post (post)}
@@ -70,14 +72,17 @@
   </p>
   <div class="tags">
     {#each post.meta.tags as tag (tag)}
-      <TextButton
-        selected={selectedTags.includes(tag)}
-        onClick={() => setSelectedTags([...new Set([...selectedTags, tag])])}
-      >
-        <span>
-          #{tag}
-        </span>
-      </TextButton>
+      <span class="no-js-only">#{tag}</span>
+      <span class="js-only">
+        <TextButton
+          selected={selectedTags.includes(tag)}
+          onClick={() => setSelectedTags([...new Set([...selectedTags, tag])])}
+        >
+          <span>
+            #{tag}
+          </span>
+        </TextButton>
+      </span>
     {/each}
   </div>
   <hr />

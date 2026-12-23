@@ -19,16 +19,32 @@
 </script>
 
 <div class={['root', { trailing: isTrailing }]}>
-  <button
-    class={['segment', { highlighted: showModal }]}
+  <a
+    class="segment no-js-only"
+    href={entry.href}
     style:--gap={gap}
-    onclick={() => (showModal = true)}
+    aria-current={isTrailing ? 'page' : undefined}
   >
     <span>{getName(entry)}</span>
     {#if !isTrailing}
       <ChevronRight size="1em" />
     {/if}
-  </button>
+  </a>
+
+  <span class="js-only">
+    <button
+      class={['segment', { highlighted: showModal }]}
+      style:--gap={gap}
+      aria-haspopup="dialog"
+      aria-expanded={showModal}
+      onclick={() => (showModal = true)}
+    >
+      <span>{getName(entry)}</span>
+      {#if !isTrailing}
+        <ChevronRight size="1em" />
+      {/if}
+    </button>
+  </span>
 
   {#if showModal}
     <!-- svelte-ignore a11y_no_static_element_interactions -->
