@@ -4,7 +4,7 @@
 import { asset, resolve } from '$app/paths';
 import { tagsFilterName } from '../routes/blog/+page.svelte';
 import type { Post } from '../routes/blog/posts';
-import type { LanguageReviewEntry } from '../routes/languages/languages';
+import type { LanguageEntry } from '../routes/languages/languages';
 
 export const routes = {
   root: resolve(''),
@@ -21,8 +21,8 @@ export const routes = {
   projects: resolve('projects'),
   talks: resolve('talks'),
   languages: {
-    self: (lang?: LanguageReviewEntry) => resolve('languages') + (lang ? `#${lang.pathName}` : ''),
-    language: (lang: LanguageReviewEntry) => resolve('/languages/[lang]', { lang: lang.pathName }),
+    self: (lang?: LanguageEntry) => resolve('languages') + (lang ? `#${lang.pathName}` : ''),
+    language: (lang: LanguageEntry) => resolve('/languages/[lang]', { lang: lang.pathName }),
   },
 } as const;
 

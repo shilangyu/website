@@ -1,6 +1,10 @@
 import { error, redirect } from '@sveltejs/kit';
+import type { Component } from 'svelte';
+import { languageIcons } from '../icons';
 import { languages } from '../languages';
 import type { EntryGenerator, PageLoad } from './$types';
+
+const reviews = import.meta.glob<Component>('../reviews/*.svx', { import: 'default' });
 
 export const load: PageLoad = async ({ params, url }) => {
   const langNormalized = params.lang.toLowerCase();
@@ -13,7 +17,19 @@ export const load: PageLoad = async ({ params, url }) => {
     error(404, `Could not find language "${langNormalized}"`);
   }
 
-  return language;
+  const loadReview = reviews[`../reviews/${language.review.name}.svx`];
+  if (!loadReview) {
+    error(500, `Could not find review component for "${langNormalized}"`);
+  }
+
+  return {
+    ...language,
+    ...languageIcons[language.pathName],
+    review: {
+      ...language.review,
+      component: await loadReview(),
+    },
+  };
 };
 
 export const entries: EntryGenerator = () => {

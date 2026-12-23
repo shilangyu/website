@@ -1,26 +1,8 @@
 import type { PluginData } from 'mdsvex';
 import type { Component } from 'svelte';
-import { z } from 'zod';
+import type { PostMetadata } from '#lib/content-schema.ts';
 
-const postMetadataSchema = z
-  .object({
-    title: z.string(),
-    description: z.string(),
-    date: z.coerce.date(),
-    lastUpdated: z.optional(z.coerce.date()),
-    repository: z.optional(z.url()),
-    discussion: z
-      .object({
-        reddit: z.optional(z.url()),
-        hackerNews: z.optional(z.url()),
-      })
-      .default({}),
-    tags: z.array(z.string()).min(1),
-    draft: z.optional(z.boolean()).default(false),
-  })
-  .strict();
-
-export type PostMetadata = z.infer<typeof postMetadataSchema>;
+export type { PostMetadata };
 export type PostHeading = {
   id: string;
   depth: number;
@@ -30,14 +12,18 @@ export type PostHeading = {
 export type Post = {
   name: string;
   meta: PostMetadata;
-  headings: PostHeading[];
+  loadContent: () => Promise<Component>;
+  loadHeadings: () => Promise<PostHeading[]>;
 };
 
+const postsMetadata = import.meta.glob<unknown>(`../../posts/*.svx`, {
+  eager: true,
+  query: '?metadata',
+  import: 'metadata',
+});
 const postsData = import.meta.glob<{
-  metadata: unknown;
   plugin_data: PluginData | undefined;
 }>(`../../posts/*.svx`, {
-  eager: true,
   query: '?data',
   import: 'default',
 });
@@ -45,13 +31,41 @@ const postsContent = import.meta.glob<Component>(`../../posts/*.svx`, {
   import: 'default',
 });
 
+type RawPostMetadata = {
+  title: string;
+  description: string;
+  date: string | Date;
+  lastUpdated?: string | Date;
+  repository?: string;
+  discussion?: {
+    reddit?: string;
+    hackerNews?: string;
+  };
+  tags: string[];
+  draft?: boolean;
+};
+
+function parsePostMetadata(raw: unknown): PostMetadata {
+  const metadata = raw as RawPostMetadata;
+  return {
+    title: metadata.title,
+    description: metadata.description,
+    date: new Date(metadata.date),
+    ...(metadata.lastUpdated ? { lastUpdated: new Date(metadata.lastUpdated) } : {}),
+    ...(metadata.repository ? { repository: metadata.repository } : {}),
+    discussion: metadata.discussion ?? {},
+    tags: metadata.tags,
+    draft: metadata.draft ?? false,
+  };
+}
+
 // sorted from newest to oldest
-export const posts = Object.entries(postsData)
-  .map(([path, data]) => ({
+export const posts: Post[] = Object.entries(postsMetadata)
+  .map(([path, metadata]) => ({
     name: path.split('/').at(-1)!.replace('.svx', ''),
-    meta: postMetadataSchema.parse(data.metadata),
-    headings: data.plugin_data?.toc?.headings ?? [],
+    meta: parsePostMetadata(metadata),
     loadContent: postsContent[path]!,
+    loadHeadings: async () => (await postsData[path]!()).plugin_data?.toc?.headings ?? [],
   }))
   .filter((post) => !post.meta.draft || import.meta.env.DEV)
   .sort((a, b) => b.meta.date.getTime() - a.meta.date.getTime());

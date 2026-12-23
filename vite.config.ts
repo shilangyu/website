@@ -6,11 +6,33 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import katex from 'katex';
 import { mdsvex, type ParsePlugin } from 'mdsvex';
 import { createHighlighter, type BundledLanguage, type ShikiTransformer } from 'shiki';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 
 const langs: BundledLanguage[] = ['dart', 'sh'];
 const [light, dark] = ['catppuccin-latte', 'dracula-soft'];
 const highlighter = await createHighlighter({ themes: [light, dark], langs });
+
+const woff2OnlyFonts = (): Plugin => ({
+  name: 'woff2-only-fonts',
+  enforce: 'pre',
+  transform(source, id) {
+    const file = id.split('?')[0].replaceAll('\\', '/');
+
+    if (file.endsWith('/katex/dist/katex.min.css')) {
+      return source.replace(
+        /,url\([^)]+\.woff\) format\((['"])woff\1\),url\([^)]+\.ttf\) format\((['"])truetype\2\)/g,
+        '',
+      );
+    }
+
+    if (file.includes('/@fontsource/')) {
+      return source
+        .replace(/\/\* [^*]*-cyrillic(?:-ext)?-[^*]*\*\/\s*@font-face\s*\{[^}]*\}/g, '')
+        .replace(/\/\* [^*]*-vietnamese-[^*]*\*\/\s*@font-face\s*\{[^}]*\}/g, '')
+        .replace(/,\s*url\([^)]+\.woff\)\s*format\((['"])woff\1\)/g, '');
+    }
+  },
+});
 
 const escapeHtml = (text: string) =>
   text
@@ -91,6 +113,7 @@ const keep_inline_whitespace: ShikiTransformer = {
 
 export default defineConfig({
   plugins: [
+    woff2OnlyFonts(),
     mdsvex({
       extensions: ['.svx'],
       templates: { default: '#lib/mdsvex/mdsvex.svelte' },

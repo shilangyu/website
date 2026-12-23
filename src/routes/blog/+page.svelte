@@ -7,23 +7,37 @@
   import TextButton from '#lib/components/TextButton.svelte';
   import { routes } from '#lib/routes.ts';
   import { formatDate } from '#lib/utils.ts';
-  import { queryParameters } from 'sveltekit-search-params';
+  import { goto } from '$app/navigation';
+  import { page } from '$app/state';
   import { posts } from './posts';
 
-  const filters = queryParameters({
-    tags: {
-      encode: (value) => {
-        if (value === null || value.length === 0) return undefined;
-        return value.join(',');
-      },
-      decode: (value) => value?.split(',') ?? null,
-    },
-  });
+  function getSelectedTags() {
+    try {
+      return page.url.searchParams.get(tagsFilterName)?.split(',').filter(Boolean) ?? [];
+    } catch {
+      return [];
+    }
+  }
+
+  async function setSelectedTags(tags: string[]) {
+    const url = new URL(page.url.href);
+    if (tags.length > 0) {
+      url.searchParams.set(tagsFilterName, tags.join(','));
+    } else {
+      url.searchParams.delete(tagsFilterName);
+    }
+    url.searchParams.sort();
+
+    const search = url.searchParams.toString();
+    await goto(`${search ? `?${search}` : url.pathname}${url.hash}`, { reset: false });
+  }
+
+  const selectedTags = $derived(getSelectedTags());
 
   const filteredPosts = $derived(
     posts.filter((post) => {
-      if (filters.tags === null || filters.tags.length === 0) return true;
-      return filters.tags.some((tag) => post.meta.tags.includes(tag));
+      if (selectedTags.length === 0) return true;
+      return selectedTags.some((tag) => post.meta.tags.includes(tag));
     }),
   );
 </script>
@@ -38,8 +52,8 @@
 </p>
 
 <div class="tags-filters">
-  {#each filters.tags ?? [] as tag (tag)}
-    <Chip onRemove={() => (filters.tags = (filters.tags ?? []).filter((t) => t !== tag))}>
+  {#each selectedTags as tag (tag)}
+    <Chip onRemove={() => setSelectedTags(selectedTags.filter((t) => t !== tag))}>
       #{tag}
     </Chip>
   {/each}
@@ -55,8 +69,8 @@
   <div class="tags">
     {#each post.meta.tags as tag (tag)}
       <TextButton
-        selected={filters.tags?.includes(tag) ?? false}
-        onClick={() => (filters.tags = [...new Set([...(filters.tags ?? []), tag])])}
+        selected={selectedTags.includes(tag)}
+        onClick={() => setSelectedTags([...new Set([...selectedTags, tag])])}
       >
         <span>
           #{tag}

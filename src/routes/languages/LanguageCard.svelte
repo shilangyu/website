@@ -71,10 +71,10 @@
   import { ChevronDown } from '@lucide/svelte';
   import RatingBar from './RatingBar.svelte';
   import RatingName from './RatingName.svelte';
-  import type { LanguageReviewEntry } from './languages';
+  import type { LanguageCardEntry } from './languages';
 
   interface Props {
-    entry: LanguageReviewEntry;
+    entry: LanguageCardEntry;
   }
 
   let { entry }: Props = $props();

@@ -1,9 +1,3 @@
-@import '@fontsource/ibm-plex-sans/400';
-@import '@fontsource/ibm-plex-sans/700';
-@import '@fontsource/ibm-plex-sans/400-italic';
-@import '@fontsource/ibm-plex-sans/700-italic';
-@import '@fontsource/jetbrains-mono';
-
 :root {
   /* disable default view transitions */
   view-transition-name: none;

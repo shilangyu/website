@@ -10,11 +10,13 @@ export const load: PageLoad = async ({ params }) => {
     throw error(404, `Could not find blog "${params.slug}"`);
   }
 
+  const [content, headings] = await Promise.all([post.loadContent(), post.loadHeadings()]);
+
   return {
     name: post.name,
     meta: post.meta,
-    headings: post.headings,
-    content: await post.loadContent(),
+    headings,
+    content,
   };
 };
 

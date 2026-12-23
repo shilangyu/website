@@ -11,7 +11,11 @@
   import { captureProblems, ProblemLog, type Problem } from '#lib/problems.svelte.ts';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
-  import 'katex/dist/katex.min.css';
+  import '@fontsource/ibm-plex-sans/400-italic.css';
+  import '@fontsource/ibm-plex-sans/400.css';
+  import '@fontsource/ibm-plex-sans/700-italic.css';
+  import '@fontsource/ibm-plex-sans/700.css';
+  import '@fontsource/jetbrains-mono/index.css';
   import '../app.css';
   import type { LayoutData } from './$types';
   import type { PostHeading } from './blog/posts';

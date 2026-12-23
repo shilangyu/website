@@ -1,6 +1,11 @@
 <script>
+  import { languageIcons } from './icons';
   import LanguageCard from './LanguageCard.svelte';
   import { languages } from './languages';
+
+  const languageCards = languages
+    .filter((entry) => !entry.review.meta.draft)
+    .map((entry) => ({ ...entry, ...languageIcons[entry.pathName] }));
 </script>
 
 <svelte:head>
@@ -20,12 +25,10 @@
 </p>
 
 <div class="root">
-  {#each languages as entry (entry.pathName)}
-    {#if !entry.review.meta.draft}
-      <div id={entry.pathName}>
-        <LanguageCard {entry} />
-      </div>
-    {/if}
+  {#each languageCards as entry (entry.pathName)}
+    <div id={entry.pathName}>
+      <LanguageCard {entry} />
+    </div>
   {/each}
 </div>
 
