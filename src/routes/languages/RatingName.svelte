@@ -1,6 +1,6 @@
 <script lang="ts">
   import Tooltip from '#lib/components/Tooltip.svelte';
-  import { Info } from 'lucide-svelte';
+  import { Info } from '@lucide/svelte';
 
   interface Props {
     id?: string;

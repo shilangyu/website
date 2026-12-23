@@ -65,7 +65,7 @@
     Languages,
     Presentation,
     Rss,
-  } from 'lucide-svelte';
+  } from '@lucide/svelte';
   import { posts } from '../../../routes/blog/posts';
   import { languages } from '../../../routes/languages/languages';
   import FileEntry, { type Tree } from './FileEntry.svelte';

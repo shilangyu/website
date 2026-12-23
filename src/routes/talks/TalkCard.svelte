@@ -1,7 +1,7 @@
 <script lang="ts">
   import TextButton from '#lib/components/TextButton.svelte';
   import { formatDate } from '#lib/utils.ts';
-  import { Wallpaper } from 'lucide-svelte';
+  import { Wallpaper } from '@lucide/svelte';
   import type { TalkEntry } from './talks';
 
   interface Props {

@@ -1,7 +1,8 @@
 <script lang="ts" module>
+  import type { Component } from 'svelte';
+
   export type Tree = {
-    // TODO: migrate to `Component` when lucide-svelte is updated
-    icon: ComponentType<SvelteComponent<{ size?: number | string }>>;
+    icon: Component<{ size?: number | string }>;
     href: string;
     // if not present, href trailing child will be used instead
     name?: string;
@@ -20,7 +21,6 @@
   import FileEntry from './FileEntry.svelte';
 
   import { isSamePath, normalizeUrl } from '#lib/utils.ts';
-  import type { ComponentType, SvelteComponent } from 'svelte';
   import Expander, { expanderSize } from './Expander.svelte';
 
   interface Props {

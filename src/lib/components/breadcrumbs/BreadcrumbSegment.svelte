@@ -3,7 +3,7 @@
 </script>
 
 <script lang="ts">
-  import { ChevronRight } from 'lucide-svelte';
+  import { ChevronRight } from '@lucide/svelte';
   import Explorer from '../explorer/Explorer.svelte';
   import { getName, type Tree } from '../explorer/FileEntry.svelte';
 

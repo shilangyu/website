@@ -4,7 +4,7 @@
   import TextButton from '#lib/components/TextButton.svelte';
   import { external, routes } from '#lib/routes.ts';
   import { formatDate } from '#lib/utils.ts';
-  import { Code, SpellCheck2 } from 'lucide-svelte';
+  import { Code, SpellCheck2 } from '@lucide/svelte';
   import { siReddit, siYcombinator } from 'simple-icons';
   import type { PageData } from './$types';
 

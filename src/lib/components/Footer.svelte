@@ -1,6 +1,6 @@
 <script lang="ts">
   import { external, routes } from '#lib/routes.ts';
-  import { CircleX, GitBranch, Info, RefreshCw, Rss, TriangleAlert } from 'lucide-svelte';
+  import { CircleX, GitBranch, Info, RefreshCw, Rss, TriangleAlert } from '@lucide/svelte';
   import TextButton from './TextButton.svelte';
   import ThemePicker from './ThemePicker.svelte';
 
