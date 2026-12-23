@@ -12,6 +12,8 @@
   }
 
   let { url, bottomDrawerOpen = $bindable(), children }: Props = $props();
+
+  let main = $state<HTMLElement>();
 </script>
 
 <Splitter
@@ -23,12 +25,12 @@
   hide={bottomDrawerOpen ? undefined : 'b'}
 >
   {#snippet a()}
-    <main>
+    <main bind:this={main}>
       <Breadcrumbs />
 
       <!-- tabindex is needed to make the main content focusable for keyboard scrolling -->
       <div class="main-content" id={mainContentId} tabindex="-1">
-        <PageTransition {url}>
+        <PageTransition {url} scrollContainer={main}>
           {@render children()}
         </PageTransition>
       </div>
@@ -43,6 +45,9 @@
 <style>
   main {
     padding: 2rem;
+    height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
   }
 
   aside {

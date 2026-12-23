@@ -1,15 +1,23 @@
 <script lang="ts">
+  import { afterNavigate } from '$app/navigation';
   import { fade } from 'svelte/transition';
 
   interface Props {
     url: string;
+    scrollContainer: HTMLElement;
     children: import('svelte').Snippet;
   }
 
-  let { url, children }: Props = $props();
+  let { url, scrollContainer, children }: Props = $props();
+
+  // reset scroll position to the top
+  afterNavigate(({ from, to }) => {
+    if (!from || !to || from.url.pathname === to.url.pathname) return;
+
+    scrollContainer.scrollTop = 0;
+  });
 </script>
 
-<!-- TODO: the scroll position is not set to zero on transition -->
 {#key url}
   <div in:fade={{ duration: 200 }}>
     {@render children()}
