@@ -1,3 +1,4 @@
+import type { PluginData } from 'mdsvex';
 import type { Component } from 'svelte';
 import { z } from 'zod';
 
@@ -20,25 +21,36 @@ const postMetadataSchema = z
   .strict();
 
 export type PostMetadata = z.infer<typeof postMetadataSchema>;
+export type PostHeading = {
+  id: string;
+  depth: number;
+  text: string;
+  html: string;
+};
 export type Post = {
   name: string;
   meta: PostMetadata;
+  headings: PostHeading[];
 };
 
-const postsMetadata = import.meta.glob<unknown>(`../../posts/*.svx`, {
+const postsData = import.meta.glob<{
+  metadata: unknown;
+  plugin_data: PluginData | undefined;
+}>(`../../posts/*.svx`, {
   eager: true,
-  query: '?metadata',
-  import: 'metadata',
+  query: '?data',
+  import: 'default',
 });
 const postsContent = import.meta.glob<Component>(`../../posts/*.svx`, {
   import: 'default',
 });
 
 // sorted from newest to oldest
-export const posts = Object.entries(postsMetadata)
-  .map(([path, metadata]) => ({
+export const posts = Object.entries(postsData)
+  .map(([path, data]) => ({
     name: path.split('/').at(-1)!.replace('.svx', ''),
-    meta: postMetadataSchema.parse(metadata),
+    meta: postMetadataSchema.parse(data.metadata),
+    headings: data.plugin_data?.toc?.headings ?? [],
     loadContent: postsContent[path]!,
   }))
   .filter((post) => !post.meta.draft || import.meta.env.DEV)

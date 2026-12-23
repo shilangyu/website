@@ -24,8 +24,6 @@
   <meta property="og:description" content={meta.description} />
 </svelte:head>
 
-<!-- TODO: vscode-like overview of symbols for sections -->
-
 <article>
   <hgroup class="title-group">
     <h1 class="title">{meta.title}</h1>

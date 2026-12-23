@@ -1,3 +1,5 @@
+import 'mdsvex/globals';
+
 // See https://kit.svelte.dev/docs/types#app
 // for information about these interfaces
 declare global {
@@ -28,6 +30,19 @@ declare global {
 
   interface CSSStyleDeclaration {
     viewTransitionName: string;
+  }
+}
+
+declare module 'mdsvex' {
+  interface PluginData {
+    toc: {
+      headings: {
+        id: string;
+        depth: number;
+        text: string;
+        html: string;
+      }[];
+    };
   }
 }
 

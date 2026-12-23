@@ -10,7 +10,12 @@ export const load: PageLoad = async ({ params }) => {
     throw error(404, `Could not find blog "${params.slug}"`);
   }
 
-  return { name: post.name, meta: post.meta, content: await post.loadContent() };
+  return {
+    name: post.name,
+    meta: post.meta,
+    headings: post.headings,
+    content: await post.loadContent(),
+  };
 };
 
 export const entries: EntryGenerator = () => {

@@ -3,13 +3,64 @@ import { external_links } from '@mdsvex/plugin-external-links';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
-import { mdsvex } from 'mdsvex';
+import katex from 'katex';
+import { mdsvex, type ParsePlugin } from 'mdsvex';
 import { createHighlighter, type BundledLanguage, type ShikiTransformer } from 'shiki';
 import { defineConfig } from 'vite';
 
 const langs: BundledLanguage[] = ['dart', 'sh'];
 const [light, dark] = ['catppuccin-latte', 'dracula-soft'];
 const highlighter = await createHighlighter({ themes: [light, dark], langs });
+
+const escapeHtml = (text: string) =>
+  text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+
+const headings: ParsePlugin = {
+  name: 'toc',
+  heading: {
+    parse(node, ctx) {
+      const renderHtml = (current: typeof node): string => {
+        if (current.type === 'code_span') {
+          const text = ctx.text(current);
+          if (current.math) {
+            const rendered = katex.renderToString(text, {
+              displayMode: false,
+              throwOnError: false,
+            });
+            return `<span class="math math-inline" translate="no">${rendered}</span>`;
+          }
+
+          return `<code>${escapeHtml(text)}</code>`;
+        }
+
+        let child = current.first_child;
+        if (!child) return escapeHtml(ctx.text(current));
+        let html = '';
+        while (child) {
+          html += renderHtml(child);
+          child = child.next;
+        }
+        return html;
+      };
+
+      return () => {
+        const id = node.attrs.id;
+        if (node.depth === undefined || typeof id !== 'string' || !id) return;
+
+        ctx.add('headings', {
+          id,
+          depth: node.depth,
+          text: ctx.text(node),
+          html: renderHtml(node),
+        });
+      };
+    },
+  },
+};
 
 // Svelte trims leading and trailing whitespace of elements outside of <pre>,
 // while Shiki renders inline code as whitespace-padded token spans. Move that
@@ -48,6 +99,7 @@ export default defineConfig({
         anchors({ attrs: { class: 'linkable-heading' } }),
         external_links({ target: '_blank' }),
       ],
+      parse_plugins: [headings],
       heading_ids: true,
       smart_punctuation: true,
       links: {
