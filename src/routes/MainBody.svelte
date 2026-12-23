@@ -8,12 +8,16 @@
   interface Props {
     url: string;
     bottomDrawerOpen: boolean;
+    mainElement?: HTMLElement;
     children: import('svelte').Snippet;
   }
 
-  let { url, bottomDrawerOpen = $bindable(), children }: Props = $props();
-
-  let main = $state<HTMLElement>();
+  let {
+    url,
+    bottomDrawerOpen = $bindable(),
+    mainElement = $bindable(),
+    children,
+  }: Props = $props();
 </script>
 
 <Splitter
@@ -25,12 +29,12 @@
   hide={bottomDrawerOpen ? undefined : 'b'}
 >
   {#snippet a()}
-    <main bind:this={main}>
+    <main bind:this={mainElement}>
       <Breadcrumbs />
 
       <!-- tabindex is needed to make the main content focusable for keyboard scrolling -->
       <div class="main-content" id={mainContentId} tabindex="-1">
-        <PageTransition {url} scrollContainer={main}>
+        <PageTransition {url} scrollContainer={mainElement}>
           {@render children()}
         </PageTransition>
       </div>

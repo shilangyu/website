@@ -6,9 +6,46 @@
 
   interface Props {
     onProblemsClick: () => void;
+    mainElement?: HTMLElement;
   }
 
-  let { onProblemsClick }: Props = $props();
+  let { onProblemsClick, mainElement }: Props = $props();
+
+  let line = $state(1);
+
+  function getLineHeight(el: HTMLElement): number {
+    // Source - https://stackoverflow.com/a/4515470
+    // Posted by JCOC611, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-12-24, License - CC BY-SA 4.0
+    const temp = document.createElement(el.nodeName);
+    temp.style.cssText = [
+      'margin: 0',
+      'padding: 0',
+      `font-family: ${el.style.fontFamily || 'inherit'}`,
+      `font-size: ${el.style.fontSize || 'inherit'}`,
+    ].join(';');
+    temp.innerHTML = 'A';
+
+    el.parentNode!.appendChild(temp);
+    const ret = temp.clientHeight;
+    temp.parentNode!.removeChild(temp);
+
+    return ret;
+  }
+
+  $effect(() => {
+    if (!mainElement) return;
+
+    const lineHeight = getLineHeight(mainElement);
+    const updateLine = () => {
+      line = Math.floor(mainElement.scrollTop / lineHeight) + 1;
+    };
+
+    updateLine();
+    mainElement.addEventListener('scroll', updateLine, { passive: true });
+
+    return () => mainElement.removeEventListener('scroll', updateLine);
+  });
 </script>
 
 <footer>
@@ -35,7 +72,7 @@
     </span>
   </TextButton>
   <!-- TODO: make less static? -->
-  <span class="item">Ln 17, Col 14</span>
+  <span class="item">Ln {line}, Col 14</span>
   <span class="item">UTF-8</span>
   <span class="item">LF</span>
   <!-- TODO: should source code language? -->
