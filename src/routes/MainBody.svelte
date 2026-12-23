@@ -3,12 +3,14 @@
   import Splitter from '#lib/components/Splitter.svelte';
   import BottomPanel from '#lib/components/bottom_panel/BottomPanel.svelte';
   import Breadcrumbs from '#lib/components/breadcrumbs/Breadcrumbs.svelte';
+  import type { Problem } from '#lib/problems.svelte.ts';
   import { mainContentId } from './+layout.svelte';
 
   interface Props {
     url: string;
     bottomDrawerOpen: boolean;
     mainElement?: HTMLElement;
+    problems: Problem[];
     children: import('svelte').Snippet;
   }
 
@@ -16,6 +18,7 @@
     url,
     bottomDrawerOpen = $bindable(),
     mainElement = $bindable(),
+    problems,
     children,
   }: Props = $props();
 </script>
@@ -46,7 +49,7 @@
   {/snippet}
 
   {#snippet b()}
-    <aside><BottomPanel /></aside>
+    <aside><BottomPanel {problems} /></aside>
   {/snippet}
 </Splitter>
 

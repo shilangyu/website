@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Problem } from '#lib/problems.svelte.ts';
   import { external, routes } from '#lib/routes.ts';
   import { CircleX, GitBranch, Info, RefreshCw, Rss, TriangleAlert } from '@lucide/svelte';
   import TextButton from './TextButton.svelte';
@@ -7,9 +8,10 @@
   interface Props {
     onProblemsClick: () => void;
     mainElement?: HTMLElement;
+    problems: Problem[];
   }
 
-  let { onProblemsClick, mainElement }: Props = $props();
+  let { onProblemsClick, mainElement, problems }: Props = $props();
 
   let line = $state(1);
   let column = $state(1);
@@ -87,6 +89,12 @@
 
     return () => mainElement.removeEventListener('scroll', updateLine);
   });
+
+  const problemCounts = $derived({
+    info: problems.filter(({ severity }) => severity === 'info').length,
+    warning: problems.filter(({ severity }) => severity === 'warning').length,
+    error: problems.filter(({ severity }) => severity === 'error').length,
+  });
 </script>
 
 <footer>
@@ -100,9 +108,12 @@
   </TextButton>
   <TextButton onClick={onProblemsClick}>
     <span class="item">
-      <Info size="1em" /> 0
-      <TriangleAlert size="1em" /> 0
-      <CircleX size="1em" /> 0
+      <Info size="1em" />
+      {problemCounts.info}
+      <TriangleAlert size="1em" />
+      {problemCounts.warning}
+      <CircleX size="1em" />
+      {problemCounts.error}
     </span>
   </TextButton>
   <span class="spacer"></span>
