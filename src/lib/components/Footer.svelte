@@ -12,6 +12,47 @@
   let { onProblemsClick, mainElement }: Props = $props();
 
   let line = $state(1);
+  let column = $state(1);
+
+  function getSelectionColumn(root: HTMLElement, selection: Selection) {
+    const node = selection.focusNode;
+    if (!node) return 1;
+
+    const range = document.createRange();
+    const element = node instanceof Element ? node : node.parentElement;
+    const block = element?.closest(
+      'p, li, h1, h2, h3, h4, h5, h6, blockquote, figcaption, pre, td, th',
+    );
+
+    if (block && root.contains(block)) {
+      range.selectNodeContents(block);
+    } else {
+      range.setStartBefore(node);
+    }
+    range.setEnd(node, selection.focusOffset);
+
+    const text = range.toString();
+    const lineBreak = text.lastIndexOf('\n');
+    return text.slice(lineBreak + 1).length + 1;
+  }
+
+  $effect(() => {
+    if (!mainElement) return;
+
+    const updateColumn = () => {
+      const selection = document.getSelection();
+      if (!selection || !mainElement.contains(selection.focusNode)) {
+        column = 1;
+      } else {
+        column = getSelectionColumn(mainElement, selection);
+      }
+    };
+
+    updateColumn();
+    document.addEventListener('selectionchange', updateColumn);
+
+    return () => document.removeEventListener('selectionchange', updateColumn);
+  });
 
   function getLineHeight(el: HTMLElement): number {
     // Source - https://stackoverflow.com/a/4515470
@@ -71,8 +112,8 @@
       <Rss size="1em" /> RSS
     </span>
   </TextButton>
+  <span class="item">Ln {line}, Col {column}</span>
   <!-- TODO: make less static? -->
-  <span class="item">Ln {line}, Col 14</span>
   <span class="item">UTF-8</span>
   <span class="item">LF</span>
   <!-- TODO: should source code language? -->
