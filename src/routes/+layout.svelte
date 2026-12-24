@@ -21,6 +21,7 @@
   let { data, children }: Props = $props();
 
   let bottomDrawerOpen = $state(false);
+  let mainElement = $state<HTMLElement>();
 </script>
 
 <svelte:head>
@@ -51,12 +52,14 @@
       {/snippet}
 
       {#snippet b()}
-        <MainBody url={data.url} bind:bottomDrawerOpen>{@render children()}</MainBody>
+        <MainBody url={data.url} bind:bottomDrawerOpen bind:mainElement>
+          {@render children()}
+        </MainBody>
       {/snippet}
     </Splitter>
   </div>
 
-  <Footer onProblemsClick={() => (bottomDrawerOpen = !bottomDrawerOpen)} />
+  <Footer onProblemsClick={() => (bottomDrawerOpen = !bottomDrawerOpen)} {mainElement} />
 </div>
 
 <style>

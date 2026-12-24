@@ -8,12 +8,16 @@
   interface Props {
     url: string;
     bottomDrawerOpen: boolean;
+    mainElement?: HTMLElement;
     children: import('svelte').Snippet;
   }
 
-  let { url, bottomDrawerOpen = $bindable(), children }: Props = $props();
-
-  let main = $state<HTMLElement>();
+  let {
+    url,
+    bottomDrawerOpen = $bindable(),
+    mainElement = $bindable(),
+    children,
+  }: Props = $props();
 </script>
 
 <Splitter
@@ -25,16 +29,20 @@
   hide={bottomDrawerOpen ? undefined : 'b'}
 >
   {#snippet a()}
-    <main bind:this={main}>
-      <Breadcrumbs />
-
-      <!-- tabindex is needed to make the main content focusable for keyboard scrolling -->
-      <div class="main-content" id={mainContentId} tabindex="-1">
-        <PageTransition {url} scrollContainer={main}>
-          {@render children()}
-        </PageTransition>
+    <div class="main-pane">
+      <div class="breadcrumbs">
+        <Breadcrumbs />
       </div>
-    </main>
+
+      <main bind:this={mainElement}>
+        <!-- tabindex is needed to make the main content focusable for keyboard scrolling -->
+        <div class="main-content" id={mainContentId} tabindex="-1">
+          <PageTransition {url} scrollContainer={mainElement}>
+            {@render children()}
+          </PageTransition>
+        </div>
+      </main>
+    </div>
   {/snippet}
 
   {#snippet b()}
@@ -43,9 +51,19 @@
 </Splitter>
 
 <style>
-  main {
-    padding: 2rem;
+  .main-pane {
+    display: flex;
+    flex-direction: column;
     height: 100%;
+  }
+
+  .breadcrumbs {
+    padding: 1rem 2rem;
+  }
+
+  main {
+    flex: 1;
+    padding: 0 2rem 2rem 2rem;
     overflow-y: auto;
     box-sizing: border-box;
   }

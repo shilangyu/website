@@ -6,9 +6,87 @@
 
   interface Props {
     onProblemsClick: () => void;
+    mainElement?: HTMLElement;
   }
 
-  let { onProblemsClick }: Props = $props();
+  let { onProblemsClick, mainElement }: Props = $props();
+
+  let line = $state(1);
+  let column = $state(1);
+
+  function getSelectionColumn(root: HTMLElement, selection: Selection) {
+    const node = selection.focusNode;
+    if (!node) return 1;
+
+    const range = document.createRange();
+    const element = node instanceof Element ? node : node.parentElement;
+    const block = element?.closest(
+      'p, li, h1, h2, h3, h4, h5, h6, blockquote, figcaption, pre, td, th',
+    );
+
+    if (block && root.contains(block)) {
+      range.selectNodeContents(block);
+    } else {
+      range.setStartBefore(node);
+    }
+    range.setEnd(node, selection.focusOffset);
+
+    const text = range.toString();
+    const lineBreak = text.lastIndexOf('\n');
+    return text.slice(lineBreak + 1).length + 1;
+  }
+
+  $effect(() => {
+    if (!mainElement) return;
+
+    const updateColumn = () => {
+      const selection = document.getSelection();
+      if (!selection || !mainElement.contains(selection.focusNode)) {
+        column = 1;
+      } else {
+        column = getSelectionColumn(mainElement, selection);
+      }
+    };
+
+    updateColumn();
+    document.addEventListener('selectionchange', updateColumn);
+
+    return () => document.removeEventListener('selectionchange', updateColumn);
+  });
+
+  function getLineHeight(el: HTMLElement): number {
+    // Source - https://stackoverflow.com/a/4515470
+    // Posted by JCOC611, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-12-24, License - CC BY-SA 4.0
+    const temp = document.createElement(el.nodeName);
+    temp.style.cssText = [
+      'margin: 0',
+      'padding: 0',
+      `font-family: ${el.style.fontFamily || 'inherit'}`,
+      `font-size: ${el.style.fontSize || 'inherit'}`,
+    ].join(';');
+    temp.innerHTML = 'A';
+
+    el.parentNode!.appendChild(temp);
+    const ret = temp.clientHeight;
+    temp.parentNode!.removeChild(temp);
+
+    return ret;
+  }
+
+  $effect(() => {
+    if (!mainElement) return;
+
+    const lineHeight = getLineHeight(mainElement);
+    const updateLine = () => {
+      line = Math.floor(mainElement.scrollTop / lineHeight) + 1;
+    };
+
+    updateLine();
+    mainElement.addEventListener('scroll', updateLine, { passive: true });
+
+    return () => mainElement.removeEventListener('scroll', updateLine);
+  });
 </script>
 
 <footer>
@@ -17,10 +95,9 @@
       <GitBranch size="1em" /> main
     </span>
   </TextButton>
-  <!-- TODO: make less static? -->
-  <span>
-    <RefreshCw size="1em" />
-  </span>
+  <TextButton onClick={() => location.reload()} ariaLabel="Refresh page">
+    <span class="item"><RefreshCw size="1em" /></span>
+  </TextButton>
   <TextButton onClick={onProblemsClick}>
     <span class="item">
       <Info size="1em" /> 0
@@ -35,8 +112,8 @@
       <Rss size="1em" /> RSS
     </span>
   </TextButton>
+  <span class="item">Ln {line}, Col {column}</span>
   <!-- TODO: make less static? -->
-  <span class="item">Ln 17, Col 14</span>
   <span class="item">UTF-8</span>
   <span class="item">LF</span>
   <!-- TODO: should source code language? -->
