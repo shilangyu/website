@@ -2,7 +2,7 @@ import { external, routes } from '#lib/routes.ts';
 import { normalizeUrl } from '#lib/utils.ts';
 import { error, redirect } from '@sveltejs/kit';
 import { posts } from '../blog/posts';
-import type { EntryGenerator } from './$types';
+import type { EntryGenerator, PageLoad } from './$types';
 
 // When changing the URL of this website, some older links got invalidated. This page redirects old links to the new ones.
 const redirects: Record<string, string | { local: string }> = {
@@ -27,7 +27,7 @@ const redirects: Record<string, string | { local: string }> = {
   'EOOP20L-neural-network': external.githubPages('EOOP20L-neural-network'),
 };
 
-export function load({ params }) {
+export const load: PageLoad = ({ params }) => {
   const [head, ...rest] = normalizeUrl(params.redirect).split('/');
   const destination = Object.entries(redirects).find(([src]) => head === src)?.[1];
 
@@ -37,7 +37,7 @@ export function load({ params }) {
   const url = external ? destination : destination.local;
 
   redirect(301, normalizeUrl(url) + (rest.length ? '/' + rest.join('/') : ''), { external });
-}
+};
 
 export const entries: EntryGenerator = () => {
   const entries = Object.keys(redirects).map((source) => ({ redirect: source }));
